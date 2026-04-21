@@ -102,6 +102,9 @@ DROP TABLE IF EXISTS actors;
 DROP TABLE IF EXISTS characters;
 DROP TABLE IF EXISTS studios;
 
+-- Create new tables, according to your domain model
+-- TODO!
+
 CREATE TABLE movies (
   id INTEGER PRIMARY KEY,
   movie_name TEXT,
@@ -133,57 +136,24 @@ CREATE TABLE studios (
   studio_name TEXT
 );
 
-
--- Create new tables, according to your domain model
--- TODO!
-
 -- Insert data into your database that reflects the sample data shown above
 -- Use hard-coded foreign key IDs when necessary
 -- TODO!
 
-INSERT INTO movies (
-  id,
-  movie_name,
-  year_released,
-  MPAA_rating,
-  studio_id
-)
-VALUES (
-  "1",
-  "Batman Begins",
-  "2005",
-  "PG-13",
-  "1"
-),
-(
-    "2",
-    "The Dark Knight",
-    "2008",
-    "PG-13",
-    "1"
-),
-(
-    "3",
-    "The Dark Knight Rises",
-    "2012",
-    "PG-13",
-    "1"
-);
+INSERT INTO movies 
+  (id, movie_name, year_released, MPAA_rating, studio_id)
+VALUES 
+  ("1", "Batman Begins", "2005", "PG-13", "1"),
+  ("2", "The Dark Knight", "2008", "PG-13", "1"),
+  ("3", "The Dark Knight Rises", "2012", "PG-13", "1");
 
-INSERT INTO agents (
-    id,
-    agent_name
-)
-VALUES (
-    "1",
-    "Peerawat Chupipat"
-);
+INSERT INTO agents 
+  (id, agent_name)
+VALUES 
+  ("1", "Peerawat Chupipat");
 
-INSERT INTO actors (
-    id,
-    actor_name,
-    agent_id
-)
+INSERT INTO actors 
+  (id, actor_name, agent_id)
 VALUES
   ("1", "Christian Bale", NULL),
   ("2", "Michael Caine", NULL),
@@ -197,12 +167,8 @@ VALUES
   ("10", "Joseph Gordon-Levitt", NULL),
   ("11", "Anne Hathaway", NULL);
 
-INSERT INTO characters (
-    id,
-    character_name,
-    movie_id,
-    actor_id
-)
+INSERT INTO characters 
+  (id, character_name, movie_id, actor_id)
 VALUES 
   ("1", "Bruce Wayne", "1", "1"),
   ("2", "Alfred", "1", "2"),
@@ -222,14 +188,10 @@ VALUES
   ("14", "John Blake", "3", "10"),
   ("15", "Selina Kyle", "3", "11");
 
-INSERT INTO studios (
-    id,
-    studio_name
-)
-VALUES (
-    "1",
-    "Warner Bros."
-);
+INSERT INTO studios 
+  (id, studio_name)
+VALUES 
+  ("1", "Warner Bros.");
 
 UPDATE actors
 SET agent_id = "1"
@@ -241,13 +203,12 @@ WHERE actor_name = "Christian Bale";
 .print ""
 ;
 
+-- ***TODO!***
+-- The SQL statement for the movies output goes here.
+
 SELECT movies.movie_name, movies.year_released, movies.MPAA_rating, studios.studio_name
 FROM movies INNER JOIN studios ON movies.studio_id = studios.id
 ;
-
-
--- ***TODO!***
--- The SQL statement for the movies output goes here.
 
 -- Example output:
 -- Movies
@@ -263,13 +224,13 @@ FROM movies INNER JOIN studios ON movies.studio_id = studios.id
 .print ""
 ;
 
+-- ***TODO!***
+-- The SQL statement for the cast output goes here.
+
 SELECT movies.movie_name, actors.actor_name, characters.character_name
 FROM characters
 INNER JOIN movies ON characters.movie_id = movies.id 
 INNER JOIN actors ON characters.actor_id = actors.id;
-
--- ***TODO!***
--- The SQL statement for the cast output goes here.
 
 -- Example output:
 -- Top Cast
@@ -297,12 +258,12 @@ INNER JOIN actors ON characters.actor_id = actors.id;
 .print ""
 ;
 
+-- ***TODO!***
+-- The SQL statement for the represented actor(s) output goes here.
+
 SELECT actors.actor_name
 FROM actors INNER JOIN agents ON actors.agent_id = agents.id
 WHERE actors.agent_id = 1;
-
--- ***TODO!***
--- The SQL statement for the represented actor(s) output goes here.
 
 -- Example output:
 -- Represented by agent
