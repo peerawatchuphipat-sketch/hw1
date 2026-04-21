@@ -222,6 +222,15 @@ VALUES
   ("14", "John Blake", "3", "10"),
   ("15", "Selina Kyle", "3", "11");
 
+INSERT INTO studios (
+    id,
+    studio_name
+)
+VALUES (
+    "1",
+    "Warner Bros."
+);
+
 UPDATE actors
 SET agent_id = "1"
 WHERE actor_name = "Christian Bale";
@@ -230,6 +239,12 @@ WHERE actor_name = "Christian Bale";
 .print "Movies"
 .print "======"
 .print ""
+;
+
+SELECT movies.movie_name, movies.year_released, movies.MPAA_rating, studios.studio_name
+FROM movies INNER JOIN studios ON movies.studio_id = studios.id
+;
+
 
 -- ***TODO!***
 -- The SQL statement for the movies output goes here.
@@ -246,6 +261,7 @@ WHERE actor_name = "Christian Bale";
 .print "Top Cast"
 .print "========"
 .print ""
+;
 
 -- ***TODO!***
 -- The SQL statement for the cast output goes here.
@@ -274,6 +290,7 @@ WHERE actor_name = "Christian Bale";
 .print "Represented by agent"
 .print "===================="
 .print ""
+;
 
 -- ***TODO!***
 -- The SQL statement for the represented actor(s) output goes here.
