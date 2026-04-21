@@ -297,6 +297,10 @@ INNER JOIN actors ON characters.actor_id = actors.id;
 .print ""
 ;
 
+SELECT actors.actor_name
+FROM actors INNER JOIN agents ON actors.agent_id = agents.id
+WHERE actors.agent_id = 1;
+
 -- ***TODO!***
 -- The SQL statement for the represented actor(s) output goes here.
 
