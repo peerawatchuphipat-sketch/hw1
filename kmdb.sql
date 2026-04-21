@@ -96,12 +96,132 @@
 -- Drop existing tables, so you'll start fresh each time this script is run.
 -- TODO!
 
+DROP TABLE IF EXISTS movies;
+DROP TABLE IF EXISTS agents;
+DROP TABLE IF EXISTS actors;
+DROP TABLE IF EXISTS characters;
+DROP TABLE IF EXISTS studios;
+
+CREATE TABLE movies (
+  id INTEGER PRIMARY KEY,
+  movie_name TEXT,
+  year_released INTEGER,
+  MPAA_rating TEXT,
+  studio_id INTEGER
+);
+
+CREATE TABLE agents (
+  id INTEGER PRIMARY KEY,
+  agent_name TEXT
+);
+
+CREATE TABLE actors (
+  id INTEGER PRIMARY KEY,
+  actor_name TEXT,
+  agent_id INTEGER
+);
+
+CREATE TABLE characters (
+  id INTEGER PRIMARY KEY,
+  character_name TEXT,
+  movie_id INTEGER,
+  actor_id INTEGER
+);
+
+CREATE TABLE studios (
+  id INTEGER PRIMARY KEY,
+  studio_name TEXT
+);
+
+
 -- Create new tables, according to your domain model
 -- TODO!
 
 -- Insert data into your database that reflects the sample data shown above
 -- Use hard-coded foreign key IDs when necessary
 -- TODO!
+
+INSERT INTO movies (
+  id,
+  movie_name,
+  year_released,
+  MPAA_rating,
+  studio_id
+)
+VALUES (
+  "1",
+  "Batman Begins",
+  "2005",
+  "PG-13",
+  "1"
+),
+(
+    "2",
+    "The Dark Knight",
+    "2008",
+    "PG-13",
+    "1"
+),
+(
+    "3",
+    "The Dark Knight Rises",
+    "2012",
+    "PG-13",
+    "1"
+);
+
+INSERT INTO agents (
+    id,
+    agent_name
+)
+VALUES (
+    "1",
+    "Peerawat Chupipat"
+);
+
+INSERT INTO actors (
+    id,
+    actor_name,
+    agent_id
+)
+VALUES
+  ("1", "Christian Bale", NULL),
+  ("2", "Michael Caine", NULL),
+  ("3", "Liam Neeson", NULL),
+  ("4", "Katie Holmes", NULL),
+  ("5", "Gary Oldman", NULL),
+  ("6", "Heath Ledger", NULL),
+  ("7", "Aaron Eckhart", NULL),
+  ("8", "Maggie Gyllenhaal", NULL),
+  ("9", "Tom Hardy", NULL),
+  ("10", "Joseph Gordon-Levitt", NULL),
+  ("11", "Anne Hathaway", NULL);
+
+INSERT INTO characters (
+    id,
+    character_name,
+    movie_id,
+    actor_id
+)
+VALUES 
+  ("1", "Bruce Wayne", "1", "1"),
+  ("2", "Alfred", "1", "2"),
+  ("3", "Ra's Al Ghul", "1", "3"),
+  ("4", "Rachel Dawes", "1", "4"),
+  ("5", "Commissioner Gordon", "1", "5"),
+
+  ("6", "Bruce Wayne", "2", "1"),
+  ("7", "Joker", "2", "6"),
+  ("8", "Harvey Dent", "2", "7"),
+  ("9", "Alfred", "2", "2"),
+  ("10", "Rachel Dawes", "2", "8"),
+
+  ("11", "Bruce Wayne", "3", "1"),
+  ("12", "Commissioner Gordon", "3", "5"),
+  ("13", "Bane", "3", "9"),
+  ("14", "John Blake", "3", "10"),
+  ("15", "Selina Kyle", "3", "11");
+
 
 -- Prints a header for the movies output
 .print "Movies"
