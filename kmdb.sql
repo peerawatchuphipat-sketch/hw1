@@ -222,6 +222,9 @@ VALUES
   ("14", "John Blake", "3", "10"),
   ("15", "Selina Kyle", "3", "11");
 
+UPDATE actors
+SET agent_id = "1"
+WHERE actor_name = "Christian Bale";
 
 -- Prints a header for the movies output
 .print "Movies"
